@@ -1,0 +1,827 @@
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Homepage Videos | Build Trust Through Video</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #004225 0%, #1a5b3a 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 30px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 400;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 300;
+            font-size: 16px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            letter-spacing: -2px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .hero .description {
+            font-size: 1.3rem;
+            margin-bottom: 60px;
+            opacity: 0.9;
+            font-weight: 300;
+            line-height: 1.8;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .hero-video {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-video-container {
+            background: #000000;
+            border-radius: 15px;
+            padding: 0;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            position: relative;
+        }
+
+        .hero-video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-align: center;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .hero-video-placeholder .video-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .hero-video-placeholder .video-text {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .hero-video-placeholder .video-subtext {
+            font-size: 0.95rem;
+            opacity: 0.6;
+            font-weight: 300;
+        }
+
+        /* When you add your video, this class will hide the placeholder */
+        .hero-video-container video,
+        .hero-video-container iframe,
+        .hero-video-container wistia-player {
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 15px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: #000000;
+            padding: 20px 50px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            font-family: 'Lato', sans-serif;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #e6c547, #d4af37);
+        }
+
+        /* Problem Section */
+        .problem {
+            background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+            padding: 120px 0;
+        }
+
+        .problem h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            color: #1a1a1a;
+            font-weight: 300;
+            letter-spacing: -1px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .problem-card {
+            background: #ffffff;
+            padding: 60px 40px;
+            border-radius: 0;
+            text-align: center;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+        }
+
+        .problem-card .icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .problem-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+            font-weight: 300;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .problem-card p {
+            color: #666666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-weight: 300;
+            font-family: 'Lato', sans-serif;
+        }
+
+        /* Solution Section */
+        .solution {
+            background: linear-gradient(135deg, #004225 0%, #1a5b3a 100%);
+            color: white;
+            padding: 100px 0;
+        }
+
+        .solution h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            font-weight: 300;
+            letter-spacing: -1px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .solution-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.3;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .solution-text p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 300;
+            line-height: 1.8;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .benefits {
+            list-style: none;
+        }
+
+        .benefits li {
+            padding: 15px 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            font-weight: 300;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .benefits li::before {
+            content: "✓";
+            color: #d4af37;
+            font-weight: bold;
+            margin-right: 20px;
+            font-size: 1.6rem;
+        }
+
+        .video-mockup {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-placeholder {
+            background: #1a202c;
+            border-radius: 15px;
+            padding: 20px;
+            color: #a0aec0;
+            font-size: 1.2rem;
+            overflow: hidden;
+        }
+
+        .video-placeholder wistia-player {
+            width: 100% !important;
+            height: auto !important;
+            border-radius: 15px;
+        }
+
+        /* Process Section */
+        .process {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .process h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #2d3748;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #004225, #1a5b3a);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .step p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: #f8fafc;
+            padding: 100px 0;
+        }
+
+        .pricing h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #2d3748;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 3px solid #004225;
+            position: relative;
+        }
+
+        .pricing-card.premium {
+            border-color: #000000;
+        }
+
+        .pricing-card.premium::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000000;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #004225;
+            margin-bottom: 20px;
+        }
+
+        .premium .price {
+            color: #d4af37;
+        }
+
+        .luxury .price {
+            color: #4c1d95;
+        }
+
+        .price-description {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 40px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .pricing-features li {
+            padding: 15px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #004225 0%, #1a5b3a 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .solution-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .problem h2,
+            .solution h2,
+            .process h2,
+            .pricing h2,
+            .final-cta h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero * {
+            animation-delay: 0.2s;
+        }
+
+        .cta-button {
+            animation-delay: 0.6s;
+        }
+    </style>
+    <script src="https://fast.wistia.com/player.js" async></script>
+    <script src="https://fast.wistia.com/embed/azm7k8pf6u.js" async type="module"></script>
+    <style>
+        wistia-player[media-id='azm7k8pf6u']:not(:defined) { 
+            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/azm7k8pf6u/swatch'); 
+            display: block; 
+            filter: blur(5px); 
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">Greene Media</div>
+            <div class="nav-links">
+                <a href="#process">Process</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="fade-in">Your Face is Your Brand</h1>
+                    <p class="subtitle fade-in">Build instant trust with a professional homepage video</p>
+                    <p class="description fade-in">In today's digital world, clients want to see the person behind the business. A premium homepage video creates an emotional connection that text and photos simply can't match.</p>
+                    <a href="https://tidycal.com/greenemedia/home-page-video" class="cta-button fade-in">Book Your Call</a>
+                </div>
+                <div class="hero-video">
+                    <div class="hero-video-container">
+                        <div class="hero-video-placeholder">
+                            <div class="video-icon">🎬</div>
+                            <div class="video-text">Your Personal Introduction</div>
+                            <div class="video-subtext">Upload your homepage intro video here</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2>Your Website Visitors Have Questions</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="icon">🤔</div>
+                    <h3>Who Are You?</h3>
+                    <p>Clients want to know the person they're potentially working with. A photo isn't enough to build that crucial first impression.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">🎯</div>
+                    <h3>Can I Trust You?</h3>
+                    <p>Trust is the foundation of every professional relationship. Video builds trust faster than any other medium.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">💼</div>
+                    <h3>Are You Professional?</h3>
+                    <p>Your website might look great, but does it convey the premium quality of your services? Video shows professionalism instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <div class="container">
+            <h2>The Power of a Professional Greeting</h2>
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h3>Transform Your Homepage Into a Personal Introduction</h3>
+                    <p>Imagine your ideal client landing on your website and being greeted by you personally – professionally lit, confidently speaking directly to them about how you can help.</p>
+                    
+                    <ul class="benefits">
+                        <li>Build instant trust and connection</li>
+                        <li>Showcase your professionalism</li>
+                        <li>Stand out from competitors</li>
+                        <li>Increase conversion rates</li>
+                        <li>Create a premium brand experience</li>
+                    </ul>
+                </div>
+                <div class="video-mockup">
+                    <div class="video-placeholder">
+                        <wistia-player media-id="azm7k8pf6u" aspect="1.7777777777777777"></wistia-player>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <h2>Simple 3-Step Process</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Strategy Call</h3>
+                    <p>We'll hop on a 30-minute call to discuss your business, ideal clients, and what makes you unique. This ensures your video message hits perfectly.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Script Creation</h3>
+                    <p>I'll create a personalized script that captures your voice and message. You'll read from a teleprompter, so it feels natural and confident.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Professional Shoot</h3>
+                    <p>Professional lighting, audio, and cinematography. You'll look and sound like the premium professional you are. Ready to use the same day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2>Investment Options</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="package-header">
+                        <div class="price">$1,500</div>
+                        <div class="price-description">Introduction Video</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Strategic prep call to clarify your message</li>
+                        <li>Custom script written in your authentic voice</li>
+                        <li>Professional on-site filming with lighting and audio</li>
+                        <li>Teleprompter available for confident delivery</li>
+                        <li>Polished editing and color grading</li>
+                        <li>45-second professional homepage video</li>
+                        <li>Multiple formats for web and social media</li>
+                        <li><div class="feature-highlight"><strong>Final video delivered within 10 days</strong></div></li>
+                    </ul>
+                    <a href="https://square.link/u/a61N6tKW" class="cta-button">Book Now</a>
+                </div>
+                <div class="pricing-card premium">
+                    <div class="package-header">
+                        <div class="price">$2,000</div>
+                        <div class="price-description">Introduction Video W/ B-roll</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Strategic prep call to clarify your message</li>
+                        <li>Custom script written in your authentic voice</li>
+                        <li>Professional on-site filming with lighting and audio</li>
+                        <li>Teleprompter available for confident delivery</li>
+                        <li>Polished editing and color grading</li>
+                        <li>45-second professional homepage video</li>
+                        <li>Multiple formats for web and social media</li>
+                        <li><div class="feature-highlight"><strong>Final video delivered within 10 days</strong></div></li>
+                        <li><div class="feature-highlight"><strong>+ Additional B-roll footage to enhance your credibility</strong></div></li>
+                    </ul>
+                    <a href="https://square.link/u/YtLOuWjU" class="cta-button">Book Now</a>
+                </div>
+                <div class="pricing-card luxury">
+                    <div class="package-header">
+                        <div class="price">$12,500</div>
+                        <div class="price-description">Brand Story Package</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Comprehensive brand strategy session</li>
+                        <li>Multiple interview sessions</li>
+                        <li>Professional script development</li>
+                        <li>Up to 5 B-roll shoot locations</li>
+                        <li>Advanced lighting & cinematography</li>
+                        <li>Professional audio recording</li>
+                        <li><div class="feature-highlight"><strong>1.5 to 2 minute brand story video</strong></div></li>
+                        <li>Complete post-production & editing</li>
+                        <li>Multiple video formats & sizes</li>
+                        <li>Usage rights for all marketing channels</li>
+                    </ul>
+                    <a href="https://square.link/u/iCz2lbuT" class="cta-button">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+        <div class="container">
+            <h2>Ready to Make That Connection?</h2>
+            <p>Your ideal clients are visiting your website right now. Give them the personal introduction they're looking for.</p>
+            <a href="https://tidycal.com/greenemedia/home-page-video" class="cta-button">Book Your Call</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Greene Media. Professional homepage videos that build trust and drive results.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.problem-card, .step, .pricing-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
